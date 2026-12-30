@@ -1,14 +1,13 @@
 # LIswan
 
-## [打开学习网站 · 阅读今日讲义](https://lisukiuwu.github.io/LIswan/)
+## [CPA 会计 · 45 天首轮](https://lisukiuwu.github.io/LIswan/cpa/)
 
-在这里点击 `index.html` 会看到网页源代码。点上面的链接即可直接阅读。
+[第 1 天](https://lisukiuwu.github.io/LIswan/cpa/#d1) · [第 2 天](https://lisukiuwu.github.io/LIswan/cpa/#d2) · [全部安排](https://lisukiuwu.github.io/LIswan/cpa/#plan)
 
-- [会计第一课 · 会计主体与会计等式](https://lisukiuwu.github.io/LIswan/#money)
-- [雅思阅读第一课 · True、False 和 Not Given](https://lisukiuwu.github.io/LIswan/#proof)
+按 2026 年专业阶段大纲安排，总论已写两讲，其余为分日阅读计划。按难度分配时间，2027 大纲公布后需另行比对。
 
-## 学习方式
+## [雅思 · 阅读](https://lisukiuwu.github.io/LIswan/ielts/)
 
-每课先说明目标，讲清核心概念，再用完整案例解释推理过程，最后标出资料来源和覆盖范围。讲义独立可读，不自动生成或展示新练习。读完后按需提出练习范围、题量、难度与反馈方式。
+独立的英语阅读讲义。两个项目分别放在 cpa 和 ielts 目录，可以单独维护、单独打开。先读讲义，按需出题。
 
-旧题库和错题本保留在页面底部，进度仅保存在当前浏览器。
+[学习入口](https://lisukiuwu.github.io/LIswan/) · [旧版练习归档](https://lisukiuwu.github.io/LIswan/archive/)
