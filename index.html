@@ -5,7 +5,7 @@
 [hidden]{display:none!important}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}#grid section{margin:0;display:flex;flex-direction:column}#grid p{flex:1}button:focus-visible,input:focus-visible{outline:3px solid #dc9537}#note{border-left:4px solid #de983c;padding-left:16px}#tag{color:#ffda93}#context{white-space:pre-line}#feedback{overflow-wrap:anywhere}button{touch-action:manipulation}details{padding:4px 0}#back{padding:4px 12px}#context.en{font:22px/1.5 Georgia}#next{width:100%}#warn{color:#943a15}#status{font-size:13px}#grid small{letter-spacing:1px}#grid h2{margin-bottom:0}#question{margin-top:8px}
 </style>
 <header><b>LIFER　/　双练　02</b><button id=back hidden>返回目录</button></header>
-<main id=home><h1>会计入门与英语拆句</h1><p id=status>请先解压，再用 Edge 或 Chrome 打开此文件。若只看到这行字，请退出预览模式。</p>
+<main id=home><h1>会计入门与英语拆句</h1><p id=status>请用浏览器打开并启用 JavaScript。</p>
 <section id="asset">
 <nav><small>会计精读　01 / 固定资产</small><span id="acount"></span></nav>
 <h2>一台机器，从买入到卖出</h2>
@@ -55,7 +55,7 @@
 <div id=actions><button id=hint>看提示</button><p id=clue hidden></p><nav style="margin-top:15px"><button class=go id=check>核对答案 ↵</button><button id=skip>直接看解析</button></nav></div>
 <div id=result hidden><aside id=feedback aria-live=polite><b id=msg></b><p id=correct></p><p id=explain></p></aside><button id=next class=go>下一题 →</button></div></section></div>
 <section id=end hidden><b>本轮独立答对</b><h1 id=score></h1><p id=summary></p><nav><button id=again class=go>再练一轮</button><button id=finish>回到目录</button></nav></section></main>
-<footer>离线版 · 原创练习，非考试真题。请固定在同一文件夹、同一浏览器打开。清除浏览器数据或移动文件可能丢失记录。<br>按 Enter 核对答案，阅读解析后点击“下一题”。</footer>
+<footer>原创练习，非考试真题。进度不跨设备同步，清除网站数据可能丢失记录。<br>按 Enter 核对答案，阅读解析后继续。</footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -108,7 +108,7 @@ function show(n,yes){$(n).hidden=!yes}
 function topPage(){window.scrollTo(0,0)}
 function home(){
 save();show('home',true);show('lesson',false);show('back',false)
-$('status').textContent=persistent?'每课 6 题 · 各课单独保存进度 · 可随时返回目录':'当前浏览器无法保存进度，请在关闭前完成本轮。'
+$('status').textContent=persistent?'精读课按关练习 · 原有双练每课 6 题 · 进度保存在当前浏览器':'当前浏览器无法保存进度，请在关闭前完成本轮。'
 $('grid').innerHTML=''
 units.forEach(([name,title,desc],j)=>{
 let t=state.runs[j],finished=t&&t.i===6
