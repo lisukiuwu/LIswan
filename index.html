@@ -1,0 +1,140 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>双练 · 从零记账与英语拆句</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3ec;color:#163932;font:16px/1.75 system-ui;margin:auto;padding:24px 5%;max-width:825px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small,b{color:#106753}header{letter-spacing:2px;font-size:13px}h1{font:700 clamp(26px,5vw,38px)/1.3 serif;margin:26px 0 16px}article{padding:22px;background:#123f39;color:white;border-radius:16px}article small{color:#b5e7ce}section{background:white;padding:24px;border-radius:16px;margin:16px 0}h2{font-size:21px;line-height:1.55;margin:12px 0}button,input{font:inherit;border:1px solid #b4c9c3;border-radius:9px;background:white;padding:10px 16px;color:inherit;max-width:100%}button,summary{cursor:pointer}button:hover{border-color:#106753;background:#ebf7f0}button.go{background:#106753;color:white}input{width:100%;margin:8px 0}progress{accent-color:#10765e;width:100%;height:9px}aside{padding:15px;background:#edf7ef;border-radius:10px;margin:12px 0}aside.err{background:#fff1df}summary,footer{font-size:14px;color:#546862;margin:12px 0}a{color:inherit}blockquote{font:22px/1.5 Georgia;margin:14px 0;border-left:3px solid #dfa642;padding-left:14px}p{margin:8px 0}footer{padding-bottom:40px}
+
+[hidden]{display:none!important}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}#grid section{margin:0;display:flex;flex-direction:column}#grid p{flex:1}button:focus-visible,input:focus-visible{outline:3px solid #dc9537}#note{border-left:4px solid #de983c;padding-left:16px}#tag{color:#ffda93}#context{white-space:pre-line}#feedback{overflow-wrap:anywhere}button{touch-action:manipulation}details{padding:4px 0}#back{padding:4px 12px}#context.en{font:22px/1.5 Georgia}#next{width:100%}#warn{color:#943a15}#status{font-size:13px}#grid small{letter-spacing:1px}#grid h2{margin-bottom:0}#question{margin-top:8px}
+</style>
+<header><b>LIFER　/　双练　02</b><button id=back hidden>返回目录</button></header>
+<main id=home><h1>会计入门与英语拆句</h1><p id=status>请先解压，再用 Edge 或 Chrome 打开此文件。若只看到这行字，请退出预览模式。</p>
+<div id=grid></div><section><nav><b id=wrong></b><button id=review>开始回练</button></nav><p>答错、看过提示或直接看解析的题都会进入这里。回练时独立答对即可移出。</p></section></main>
+<main id=lesson hidden>
+<h1 id=title></h1><details id=guide><summary>课前讲解 · 点击展开或收起</summary><div id=note></div></details>
+<div id=work>
+<nav><b id=tagline></b><small id=counter></small></nav><progress id=bar></progress>
+<article><small id=tag></small><p id=context></p></article>
+<section><h2 id=question></h2><input id=answer aria-label="填写答案" autocomplete=off maxlength=180><p id=warn role=alert></p>
+<div id=actions><button id=hint>看提示</button><p id=clue hidden></p><nav style="margin-top:15px"><button class=go id=check>核对答案 ↵</button><button id=skip>直接看解析</button></nav></div>
+<div id=result hidden><aside id=feedback aria-live=polite><b id=msg></b><p id=correct></p><p id=explain></p></aside><button id=next class=go>下一题 →</button></div></section></div>
+<section id=end hidden><b>本轮独立答对</b><h1 id=score></h1><p id=summary></p><nav><button id=again class=go>再练一轮</button><button id=finish>回到目录</button></nav></section></main>
+<footer>离线版 · 原创练习，非考试真题。请固定在同一文件夹、同一浏览器打开。清除浏览器数据或移动文件可能丢失记录。<br>按 Enter 核对答案，阅读解析后点击“下一题”。</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const units=[
+['会计 01','钱从哪里来？','认识资产、负债和所有者权益，区分存款余额与资产总额。',[0,1,2,3,8,9],`<p><b>会计从零开始</b>　把自己当成公司的记账员。先看公司控制了什么资源（资产），再看其中多少是欠别人的（负债）。扣完负债后归所有者的部分叫所有者权益。</p><p>资产 = 负债 + 所有者权益。比如老板投入 5000 元，公司又向银行借了 2000 元。银行存款有 7000 元，欠银行 2000 元，所有者权益只有 5000 元。两笔钱都没有来自卖货或提供服务。</p><p>借和贷是账的左边和右边。本课只看三类账户。资产增加记借方，负债和所有者权益增加记贷方。减少反过来。例：公司归还 500 元借款本金，借记短期借款 500，贷记银行存款 500。每笔分录借贷金额相等。</p>`],
+['会计 02','有利润，为什么没收到钱？','从一笔赊销学会写两组分录，再算回款和利润。',[12,13,14,15,16,17],`<p><b>第一步，认收入。</b>商店把成本 300 元的商品以 500 元赊销给客户。客户已取得商品控制权，符合收入确认条件，约定下月付款。你有权收取 500 元，这项资产叫应收账款。</p><p>借：应收账款 500　贷：主营业务收入 500</p><p><b>第二步，结转成本。</b>商品已经交出去，库存商品减少，成本费用增加。费用增加记借方，收入增加记贷方。</p><p>借：主营业务成本 300　贷：库存商品 300</p><p><b>第三步，看回款。</b>若客户先付 100 元，借记银行存款 100，贷记应收账款 100。客户仍欠 400 元。收入只认一次。这笔销售的毛利一直是 500 − 300 = 200 元。</p>`],
+['英语 01','找到真正的主语','图书馆预约与学习研究 · 拆开让步从句、定语从句，判断主谓一致。',[4,5,6,7,10,11],`<p><b>英语先抓主句</b>　Although the bus was late, Maya arrived on time. 先遮住 Although 到逗号的部分，剩下 Maya arrived on time（玛雅准时到了）。谁？Maya。做了什么？arrived。再加回前半句，尽管公交车晚点了，她还是准时到了。中文可说“虽然…但是…”，这个英文句型只用 although。</p><p>再看 The books that he reads are expensive. 暂时遮住修饰 books 的 that he reads，主干就是 The books are expensive。决定用 are 的是 books。</p>`],
+['英语 02','读懂时间和条件','生活对话、雅思判断题、托福校园通知与财务英语。',[18,19,20,21,22,23],`<p><b>时间</b>　by Friday 是最迟周五，until Friday 表示某个状态持续到周五。I have lived here since 2020. 从过去持续到现在，常用 have / has + 过去分词。since 接起点，for 接时长。</p><p><b>条件</b>　Unless you call, I will leave. 相当于 If you do not call, I will leave. 说未来时，条件从句通常用一般现在时。</p><p><b>阅读判断</b>　TRUE 表示文章支持，FALSE 表示文章明确矛盾，NOT GIVEN 表示信息不足。文章只说图书馆有 30 个座位，你就无法判断有多少台电脑。</p><p><b>被动语态</b>　The bill was paid yesterday. 账单是被支付的。一般过去时被动用 was / were + 过去分词，单复数看主语。</p>`]]
+function bank(k){
+let c='你给一家新公司记账。公司原来没有资产和负债。股东把 '+6000*k+' 元作为实收资本存入公司银行账户，公司又收到半年期银行借款 '+4000*k+' 元。没有其他业务。'
+let e='Although the library closes at six on Fridays, students who book a study room in advance can stay until eight.'
+let b='另一家新公司收到股东投入的 '+8000*k+' 元和半年期借款 '+3000*k+' 元，全部存入银行。随后用银行存款买入价值 '+2000*k+' 元的设备，立即使用。只看交易当天，忽略税费、折旧和利息。'
+let f='Researchers found that students who took regular breaks remembered more details than those who studied without stopping.'
+let qs=[
+[c,'公司现在有多少元银行存款？',10000*k,'站在公司角度，哪两笔钱都到账了？','银行存款是公司的资产。投入和借款都使它增加，两笔相加为 '+10000*k+' 元。',{[6000*k]:'借来的钱也在公司账户里，可以使用，只是将来要还。'}],
+[c,'公司有多少元负债？',4000*k,'哪一笔需要按期偿还？','半年期银行借款属于短期借款。股东出资没有约定到期还本。'],
+[c,'所有者权益是多少元？',6000*k,'资产扣掉负债，剩下多少？','所有者权益 = '+10000*k+' − '+4000*k+' = '+6000*k+' 元。出资和借款都不形成营业收入。',{[10000*k]:'存款里还有需要偿还的借款。'}],
+[c,'只看收到借款这笔业务。银行存款增加记借方，短期借款增加记哪一方？填借或贷。','贷|贷方','负债在等式右侧。','借：银行存款 '+4000*k+' 元。贷：短期借款 '+4000*k+' 元。一个资产增加，一个负债增加，借贷相等。'],
+[e,'日常通知 · 图书馆周五几点正常闭馆？抄写一个英文数词。','six','看 closes at 后面的词。','at six 是六点。until eight 表示符合条件的人可以待到八点。',{eight:'八点是预约者可以待到的时间。'}],
+[e,'雅思阅读练习 · 哪些学生可以留下？抄出从 who 开始到 advance 结束的限定部分。','who book a study room in advance','这里 book 是动词，意思是预约。','who 指 students。提前预订自习室的学生才符合题中描述。in advance = 提前。'],
+[e,'句子拆解 · 删去 although 从句和 who 修饰的部分，写出主句主语与谓语，共三个词。','students can stay','谁可以留下？保留 can，不写时间。','Students / can stay / until eight. can 是情态动词，后面接动词原形。'],
+['The student who booked two rooms ___ waiting outside now.','日常语法 · 填 is 或 are。','is','先遮住 who booked two rooms。','The student is waiting outside now. 一个学生正在门口等。rooms 是 booked 的宾语。',{are:'你可能被离空格最近的 rooms 带偏了。等在外面的是一个学生。'}],
+[b,'购买设备后，银行存款还剩多少元？',9000*k,'先加总两笔到账金额，再减去设备款。','银行存款 = '+11000*k+' − '+2000*k+' = '+9000*k+' 元。购买设备时借记固定资产，贷记银行存款。'],
+[b,'购买设备后，公司的资产总额是多少元？',11000*k,'除了存款，公司还控制了什么？','银行存款 '+9000*k+' 元 + 设备 '+2000*k+' 元。资产只是换了形态，负债和所有者权益也没变。',{[9000*k]:'这是存款余额。设备仍然属于公司资产。'}],
+[f,'托福学术阅读练习 · those 代替了前面哪个复数名词？','students','谁在不停地学习？','those who studied without stopping 指连续学习的学生。这里 those 代替 students，避免重复。'],
+[f,'先找到 that 后面的研究结论。抄出表示“记住了更多细节”的三个词。','remembered more details','去掉 who took regular breaks，找到 students 做了什么。','Researchers found 是研究人员发现。结论的主干是 students remembered more details。原句比较两组学生的表现，单凭这句话不能断言休息必然提高记忆力。']
+]
+let sale='小店赊销一批商品，售价 '+1200*k+' 元，库存成本 '+750*k+' 元。客户当天取得控制权并验收，符合收入确认条件。约定 30 天内付款，交货当天未收款。不考虑税费。'
+let cash=sale+'第 10 天，客户通过银行支付了 '+500*k+' 元。'
+let park='The city opened a new park in May. Entry is free for all visitors, but guided tours cost $5. The park is closed on Mondays.'
+return qs.concat([
+[sale,'交货当天，客户欠款形成了哪项资产？填四个汉字。','应收账款|应收帐款','客户还没有付钱，你取得了收款权。','借记应收账款 '+1200*k+' 元，贷记主营业务收入同样的金额。',{银行存款:'钱还没进银行。公司得到的是向客户收款的权利。'}],
+[sale,'交货当天应确认多少元主营业务收入？',1200*k,'确认收入要看题中的控制权转移及确认条件。','按约定售价确认收入。收款日期不改变这里的收入确认日期。',{0:'这笔交易已达到确认条件。客户没付款，只影响收到哪一种资产。'}],
+[sale,'结转成本时，库存商品记借方还是贷方？','贷方|贷','库存商品属于资产。商品交出去，库存减少。','借：主营业务成本 '+750*k+' 元。贷：库存商品 '+750*k+' 元。',{借方:'借方记录的是成本增加，库存商品这项资产在减少。'}],
+[sale,'这笔业务产生了多少元销售毛利？',450*k,'毛利 = 营业收入 − 营业成本。','收入 '+1200*k+' − 成本 '+750*k+' = 毛利 '+450*k+' 元。毛利还没有扣除管理费用等期间费用。'],
+[cash,'收到部分款项后，这笔应收账款还剩多少元？',700*k,'用售价减去已收到的部分。','借记银行存款 '+500*k+' 元，贷记应收账款 '+500*k+' 元。还剩 '+700*k+' 元。'],
+[cash,'只看第 10 天的收款动作，当天新增多少元营业收入？',0,'回款之前已经确认过一次收入。','收回应收账款是两项资产一增一减。银行存款增加，债权减少，不能重复确认收入。',{[500*k]:'这笔钱是现金流入。销售在交货时已经记过收入。'}],
+['I moved to this city in 2021 and still live here.','日常改写 · I ___ here since 2021. 用 live 的现在完成时填两个词。','have lived','主语是 I，用 have 加过去分词。','I have lived here since 2021. 从过去一直住到现在。live 的过去分词是 lived。',{lived:'单用过去式没有体现持续至今。'}],
+['Unless the weather improves, the match will be postponed.','日常改写 · If the weather ___ improve, the match will be postponed. 填两个词，不缩写。','does not','unless 相当于 if … not。weather 是不可数名词。','天气如果没有好转，比赛就会延期。用 does not 后，improve 保留原形。'],
+[park,'雅思类判断 · Visitors must pay to enter the park. 填 TRUE、FALSE 或 NOT GIVEN。','false|f','区分 entry 和 guided tours。','入园免费，收费的是导览。这与“必须付费入园”直接矛盾。'],
+[park,'雅思类判断 · The park has more visitors on Sundays than on Saturdays. 填 TRUE、FALSE 或 NOT GIVEN。','not given|ng','原文给出了两个日期的客流量对比吗？','原文只给了开园时间、收费和闭园日，没有周末客流量对比。',{false:'没有证据支持，也没有证据反驳。FALSE 需要明确矛盾。'}],
+['Students must submit the form by Wednesday. Those who miss the deadline can still attend the lecture, but they cannot join the laboratory tour.','托福校园通知 · 错过截止时间后还能参加什么？从原文抄写两个词，包含冠词。','the lecture','but 之前说的是仍可参加的活动。','仍然能听讲座，不能参观实验室。by Wednesday 指最迟周三。'],
+['The invoices that the supplier sent last week ___ paid yesterday.','财务英语 · 在 was 和 were 中选一个。','were','去掉 that the supplier sent last week，看句首的中心词。','The invoices were paid yesterday. 主语 invoices 是复数。supplier 是修饰部分里的主语。',{was:'付款对应的是多张发票。不要把离空格最近的单数名词当主语。'}]
+])}
+const key='lifer02_v1',unitOf=n=>units.findIndex(u=>u[3].includes(n))
+let state={runs:{},errors:[]},persistent=true,id,r
+try{state=JSON.parse(localStorage.getItem(key))||state}catch(e){persistent=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){persistent=false}}
+function show(n,yes){$(n).hidden=!yes}
+function topPage(){window.scrollTo(0,0)}
+function home(){
+save();show('home',true);show('lesson',false);show('back',false)
+$('status').textContent=persistent?'每课 6 题 · 各课单独保存进度 · 可随时返回目录':'当前浏览器无法保存进度，请在关闭前完成本轮。'
+$('grid').innerHTML=''
+units.forEach(([name,title,desc],j)=>{
+let t=state.runs[j],finished=t&&t.i===6
+let card=document.createElement('section')
+card.innerHTML='<small>'+name+'</small><h2>'+title+'</h2><p>'+desc+'</p><button class=go>'+(finished?'查看成绩 · '+t.score+'/6':t?'继续 · 第 '+(t.i+1)+' 题':'开始学习')+'</button>'
+card.querySelector('button').onclick=()=>openUnit(j);$('grid').appendChild(card)
+})
+$('wrong').textContent='错题与提示题 · '+state.errors.length+' 道'
+show('review',state.errors.length>0);topPage()}
+function openUnit(j,reset=false){
+id=j
+let old=state.runs[j]
+if(j===4&&!state.errors.length)return home()
+if(!old||reset||j===4)state.runs[j]={list:j===4?state.errors.slice():units[j][3],i:0,k:old&&j<2?old.k%9+1:1,score:0,hint:false,value:'',done:false}
+r=state.runs[j]
+show('home',false);show('lesson',true);show('back',true)
+$('title').textContent=j===4?'错题回练':units[j][1]
+$('guide').open=j!==4&&r.i===0&&!r.done
+render()}
+function current(){return bank(r.k)[r.list[r.i]]}
+function render(){
+save();let finished=r.i===r.list.length
+show('work',!finished);show('end',finished);show('guide',!finished)
+if(finished){
+$('score').textContent=r.score+' / '+r.list.length
+$('summary').textContent='本轮有 '+(r.list.length-r.score)+' 道题用过提示、跳过或答错。当前错题本共 '+state.errors.length+' 道。'
+$('again').textContent=id===4?'再练剩余错题':id<2?'换数字再练':'再做一轮'
+show('again',id!==4||state.errors.length>0);topPage();return}
+let n=r.list[r.i],u=unitOf(n),[c,q,a,h,x,why={}]=current()
+$('note').innerHTML=units[u][4];$('tagline').textContent=units[u][0]
+$('counter').textContent=(r.i+1)+' / '+r.list.length
+$('bar').max=r.list.length;$('bar').value=r.i+Number(r.done)
+$('context').textContent=c;$('context').className=u>=2?'en':''
+$('tag').textContent=u>=2?'READING　/　原文':'CASE　/　业务资料'
+$('question').textContent=q;$('answer').value=r.value;$('answer').readOnly=r.done
+$('answer').placeholder=typeof a==='number'?'填写金额（元）':u<2?'输入中文':'输入英文'
+$('warn').textContent='';$('clue').textContent=h;show('clue',r.hint);show('hint',!r.hint)
+show('actions',!r.done);show('result',r.done)
+if(r.done){
+$('msg').textContent=r.skip?'逐步拆解':r.ok?(r.hint?'提示后答对':'独立答对'):Object.prototype.hasOwnProperty.call(why,r.v)?why[r.v]:'再看看题目和参考答案的差别'
+$('feedback').className=r.ok?'':'err'
+$('correct').textContent='参考答案　'+String(a).split('|')[0];$('explain').textContent=x
+$('next').textContent=r.i===r.list.length-1?'查看成绩':'下一题 →'
+}else topPage()
+}
+function check(skip){
+if(r.done)return
+let a=current()[2],num=typeof a==='number'
+r.value=$('answer').value
+let v=r.value.normalize('NFKC').trim().toLowerCase().replace(/[.。]$/,'').replace(/\s+/g,' ')
+if(num)v=v.replace(/元$/,'').trim().replace(/^(\d{1,3}(,\d{3})+)(\.\d+)?$/,s=>s.replace(/,/g,''))
+if(!skip&&(!v||(num&&!/^\d+(\.\d+)?$/.test(v)))){$('warn').textContent=num?'请填数字，例如 1200。':'请先填写答案，或直接看解析。';return}
+r.v=v;r.skip=skip;r.done=true
+r.ok=!skip&&(num?Number(v)===a:a.split('|').includes(v))
+let n=r.list[r.i]
+if(r.ok&&!r.hint){r.score++;state.errors=state.errors.filter(i=>i!==n)}
+else if(!state.errors.includes(n))state.errors.push(n)
+$('guide').open=false;render();$('result').scrollIntoView({block:'nearest'})}
+$('answer').oninput=()=>{r.value=$('answer').value;save()}
+$('answer').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!e.repeat&&!r.done)check(false)}
+$('hint').onclick=()=>{r.hint=true;save();show('hint',false);show('clue',true)}
+$('check').onclick=()=>check(false);$('skip').onclick=()=>check(true)
+$('next').onclick=()=>{if(!r.done)return;r.i++;r.done=false;r.hint=false;r.value='';$('guide').open=false;render()}
+$('again').onclick=()=>openUnit(id,true)
+$('review').onclick=()=>openUnit(4)
+$('back').onclick=$('finish').onclick=home
+home()
+</script></html>
