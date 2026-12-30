@@ -6,7 +6,46 @@
 </style>
 <header><b>LIFER　/　双练　02</b><button id=back hidden>返回目录</button></header>
 <main id=home><h1>会计入门与英语拆句</h1><p id=status>请先解压，再用 Edge 或 Chrome 打开此文件。若只看到这行字，请退出预览模式。</p>
-<div id=grid></div><section><nav><b id=wrong></b><button id=review>开始回练</button></nav><p>答错、看过提示或直接看解析的题都会进入这里。回练时独立答对即可移出。</p></section></main>
+<section id="asset">
+<nav><small>会计精读　01 / 固定资产</small><span id="acount"></span></nav>
+<h2>一台机器，从买入到卖出</h2>
+<p>先判断它怎么用，再算入账成本、每月折旧和出售损益。全课按企业会计准则，不考虑税费。每关两道题，答错后换题再试。</p>
+<details><summary>学习依据与范围</summary>
+<a href="https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/200806/t20080618_46213.htm" target="_blank" rel="noopener">财政部《企业会计准则第4号——固定资产》</a> · 第3、4、7、8、14、17、18、23条<br>
+<a href="https://www.mof.gov.cn/bd/mhwzzxly/hjs/202312/t20231225_3923738.htm" target="_blank" rel="noopener">财政部答疑 · 折旧起止月份</a>
+<br><a href="https://github.com/CacinieP/CICPA-Learning/tree/main/2026-CICPA-Accounting/03-固定资产" target="_blank" rel="noopener">CICPA-Learning · 固定资产笔记</a> · 选题参考<p>本课只讲普通外购设备，采用年限平均法，无减值、无估计变更。例题为原创，未覆盖整本 CPA 教材。</p></details>
+<button id="aopen" class="go">开始精读</button>
+<div hidden id="apanel">
+<progress id="aprog" max="10"></progress>
+<article><small id="asource"></small><h2 id="atitle"></h2><p id="arule"></p></article>
+<form id="aform"><h2 id="aq"></h2><label id="alabel" for="aval"></label><input id="aval" required autocomplete="off"><button class="go">核对答案</button></form>
+<aside id="afeed" aria-live="polite" hidden></aside>
+<button id="anext" hidden class="go"></button>
+<details id="areport"><summary>查看学习记录 · 可复制给 ChatGPT</summary>
+<p>仅保存在本浏览器。复制下方内容到对话中，可按错因继续练习。</p>
+<textarea readonly id="alog" aria-label="学习反馈" style="width:100%;height:11em;font:inherit"></textarea></details>
+</div><small id="asave"></small>
+</section>
+<section id="reading">
+<nav><small>雅思阅读　01 / 判断题</small><span id="bcount"></span></nav>
+<h2>原文反驳了它，还是压根没说？</h2>
+<p>用三段原创短文练习定位同义表达、识别矛盾和判断信息缺失。每段答对两题过关。答题只看原文，不靠常识猜。</p>
+<details><summary>学习依据与范围</summary>
+<a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading" target="_blank" rel="noopener">IELTS 官方阅读题型 · Identifying information</a><br>
+<a href="https://github.com/mujinsong/IELTS-studying-notes/tree/main/阅读" target="_blank" rel="noopener">mujinsong 的阅读笔记</a> · 选题参考。短文和题目为原创入门练习，成绩不换算成雅思分数。</details>
+<button id="bopen" class="go">开始精读</button>
+<div hidden id="bpanel">
+<progress id="bprog" max="10"></progress>
+<article><small id="bsource"></small><h2 id="btitle"></h2><p id="brule"></p></article><p id="btext" lang="en" style="font:21px/1.6 Georgia;border-left:3px solid #dc9537;padding-left:14px"></p>
+<form id="bform"><h2 id="bq"></h2><label id="blabel" for="bval"></label><input id="bval" required autocomplete="off"><button class="go">核对答案</button></form>
+<aside id="bfeed" aria-live="polite" hidden></aside>
+<button id="bnext" hidden class="go"></button>
+<details id="breport"><summary>查看学习记录 · 可复制给 ChatGPT</summary>
+<p>仅保存在本浏览器。复制下方内容到对话中，可按错因继续练习。</p>
+<textarea readonly id="blog" aria-label="学习反馈" style="width:100%;height:11em;font:inherit"></textarea></details>
+</div><small id="bsave"></small>
+</section>
+<h2>双练 · 原有课程</h2><div id=grid></div><section><nav><b id=wrong></b><button id=review>开始回练</button></nav><p>答错、看过提示或直接看解析的题都会进入这里。回练时独立答对即可移出。</p></section></main>
 <main id=lesson hidden>
 <h1 id=title></h1><details id=guide><summary>课前讲解 · 点击展开或收起</summary><div id=note></div></details>
 <div id=work>
@@ -137,4 +176,105 @@ $('again').onclick=()=>openUnit(id,true)
 $('review').onclick=()=>openUnit(4)
 $('back').onclick=$('finish').onclick=home
 home()
-</script></html>
+</script><script>
+;(()=>{
+const reading=[
+['先找意思相同的词','同义替换','先圈出公司、日期和人数。原文和题目用词不同，也能表达同一事实。','把两个句子里的动作、人数和对象一一对齐。','In May, a small firm hired twelve engineers. Eight of them worked at its Bristol office. The other four worked from home.',[
+['The company recruited twelve engineers in May.','T','firm 对应 company，hired 对应 recruited。人数和时间都一致。'],
+['All twelve engineers worked in the Bristol office.','F','只有八人在办公室，另外四人在家。all 与原文矛盾。'],
+['The engineers who worked from home earned more.','NG','文中只比较工作地点，没有提工资。']]],
+['用反证区分 F 和 NG','范围与数量','选 F 之前，找出能证明题目一定错的那句话。找不到反证时，再看原文是否足够支持题目。','把开放时间和借阅服务分开判断。','The library used to close at 6 pm every weekday. It now stays open until 8 pm on Fridays only. Its weekend hours have not changed.',[
+['The library now closes at 8 pm on Mondays.','F','延长到晚上八点仅限周五，only 排除了周一。'],
+['Visitors can borrow more books on Fridays than on Mondays.','NG','开放时长无法推出可借书的数量。'],
+['The library extended its Friday opening hours by two hours.','T','周五原来六点关门，现在八点关门，多了两小时。']]],
+['区分先后与因果','证据边界','一件事发生在另一件事之后，仍可能有其他原因。留意 because、caused 等词是否有证据。','分别查找变化幅度、时间和原因。','A town opened a new cycle path in June. In July, the number of daily bicycle trips rose from 400 to 500. The survey did not investigate the reasons for this increase.',[
+['The new path caused the rise in bicycle trips.','NG','调查没有分析原因，既不能确认也不能排除这条车道的影响。'],
+['Daily bicycle trips increased by a quarter.','T','增加 100 次，除以原来的 400 次，正好是四分之一。'],
+['The survey examined why cycling increased.','F','did not investigate 明确否定了 examined。']]]
+]
+const accounting=[
+['资产还是存货？','第3、4条','工厂买机器长期生产，销售商买同款机器等着卖。先看持有目的。自用设备还要预计使用超过一个会计年度、很可能带来经济利益，且成本能可靠计量。','看购买者准备如何使用它，价格高低不能单独决定分类。',[
+['印刷厂买来自己生产，预计使用5年，收益很可能流入、成本可靠。选 A 固定资产，或 B 存货。','A','用于长期生产，符合确认条件。'],
+['经销商购入同款机器准备转卖，机器可使用5年。选 A 固定资产，或 B 存货。','B','机器耐用，但经销商持有它是为了销售。'],
+['广告公司买来长期自用，预计使用3年，收益很可能流入、成本可靠。选 A 存货，或 B 固定资产。','B','自用且满足年限与确认条件。']]],
+['买价之外还算什么？','第7、8条','为让机器达到能正常工作的状态，直接发生的必要运输、安装费也要算进成本。机器投入使用后的日常保养单独处理。','把每笔钱分成两组，区分使设备达到可用状态的必要支出和后续日常支出。',[
+['买价 100000 元，必要运费 2000 元、安装费 6000 元，投用后日常保养 800 元。入账成本多少元？',108000,'100000 + 2000 + 6000 = 108000 元。保养费不计入。'],
+['另一台设备买价 80000 元，必要安装费 4000 元，投用后日常维护 600 元。入账成本多少元？',84000,'80000 + 4000 = 84000 元。'],
+['设备买价 50000 元，运到工厂花了 1500 元，必要安装费 500 元。入账成本多少元？',52000,'50000 + 1500 + 500 = 52000 元。']]],
+['每月分摊多少？','第14、17、18条','预计报废时能净收回的钱叫预计净残值。先从成本中扣掉它，再除以使用月数。折旧会逐月记录机器的消耗，不需要每月再付一次钱。','先看能收回多少钱，再把年换成月。算出年折旧额后还要除以 12。',[
+['机器成本 108000 元，预计净残值 12000 元，用 5 年。每月折旧多少元？',1600,'(108000 − 12000) ÷ 60 = 1600 元。'],
+['另一台设备成本 84000 元，预计净残值 12000 元，用 4 年。每月折旧多少元？',1500,'72000 ÷ 48 = 1500 元。'],
+['成本 52000 元，预计净残值 4000 元，用 4 年。每月折旧多少元？',1000,'48000 ÷ 48 = 1000 元。']]],
+['哪几个月算折旧？','第18条及财政部答疑','企业当月新增的固定资产从下月开始计提，当月减少仍计提。比如 1 月新增、4 月出售，就计 2、3、4 月。','写出第一个计提月和最后一个计提月，再逐个月数。',[
+['3 月机器安装完毕并确认为固定资产，当年 12 月出售。合计提几个月？',9,'4 月到 12 月，含 12 月，共 9 个月。'],
+['6 月新增并达到可用状态，至当年年底仍在用。当年计提几个月？',6,'7 月到 12 月，共 6 个月。'],
+['2 月新增并达到可用状态，同年 8 月出售。合计提几个月？',6,'3 月到 8 月，共 6 个月。']]],
+['卖出到底赚没赚？','第23条','账面价值是原价扣掉累计折旧和累计减值后的余额。用售价减账面价值和处置费用，正数是收益，负数是损失。预计净残值已经参与折旧计算，不再扣一次。','先算卖出时账上还剩多少，再和扣除处置费用后的收入比较。',[
+['机器成本 108000 元，已提 9 个月折旧，每月 1600 元。卖了 96000 元，处置费 400 元。处置损益多少元？',2000,'账面价值 108000 − 14400 = 93600 元。96000 − 400 − 93600 = 2000 元。'],
+['设备成本 84000 元，累计折旧 9000 元。售价 74000 元，处置费 500 元。处置损益多少元？损失用负数。',-1500,'账面价值 75000 元。74000 − 500 − 75000 = −1500 元。'],
+['设备成本 52000 元，累计折旧 6000 元，售价 48000 元，无处置费。处置损益多少元？',2000,'48000 − (52000 − 6000) = 2000 元。']]]
+]
+function course(prefix,lessons,name,key,english){
+const el=id=>document.getElementById(prefix+id),total=lessons.length*2
+el('prog').max=total
+const fresh=()=>({i:0,n:0,turn:0,errors:[],last:null})
+let s=fresh()
+try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+function sync(){
+try{localStorage.setItem(key,JSON.stringify(s))}catch{el('save').textContent='浏览器未允许保存，关闭前请复制记录。'}
+const count=s.i*2+s.n+(s.last?.ok?1:0)
+el('count').textContent=count+' / '+total+' 次通过'
+el('prog').value=count
+el('open').textContent=s.i===lessons.length?'查看小结':(s.i||s.turn||s.last)?'继续精读':'开始精读'
+el('log').value=name+'，已通过 '+count+'/'+total+'。'+(s.i<lessons.length?'当前环节 '+lessons[s.i][0]:'已完成。')+'\n'+(s.errors.length?s.errors.map(e=>lessons[e[0]][0]+' '+(english?lessons[e[0]][4]+' ':'')+lessons[e[0]].at(-1)[e[1]][0]+' 我的答案 '+e[2]).join('\n'):'暂无错题。')+'\n请根据以上记录，先诊断最早的薄弱环节，再给一道新题，等我回答再讲解。'
+}
+function draw(){
+sync()
+const end=s.i===lessons.length
+el('form').hidden=end||!!s.last
+el('feed').hidden=!end&&!s.last
+el('next').hidden=!end&&!s.last
+el('val').value=''
+if(english)el('text').textContent=end?'':lessons[s.i][4]
+if(end){
+el('title').textContent=english?'判断题 · 三关完成':'从入账到处置，五关已完成'
+el('source').textContent='本轮小结'
+el('rule').textContent=english?'复盘时，给每个 T 找到等价原句，给每个 F 圈出相反证据，给每个 NG 写下还缺什么信息。':'机器花了 108000 元，期间计提折旧 14400 元，卖出净收 95600 元。虽然售价低于原价，但高于出售时的账面价值，所以处置时确认收益 2000 元。'
+el('feed').textContent=s.errors.length?'本轮答错 '+s.errors.length+' 次。建议复习 '+[...new Set(s.errors.map(e=>lessons[e[0]][0]))].join('、'):english?'本轮全部一次答对。请用自己的话解释 F 和 NG 的区别。':'本轮全部一次答对。试着解释，为什么出售收益不等于整段持有期间的回报？'
+el('next').textContent='重新练习（清空本轮记录）'
+return}
+const [title,src,rule,tip]=lessons[s.i],qs=lessons[s.i].at(-1)
+el('title').textContent=title
+el('source').textContent='第 '+(s.i+1)+' 关 · '+src+' · 已通过 '+s.n+'/2'
+el('rule').textContent=rule
+el('q').textContent=qs[s.turn%3][0]
+el('label').textContent=english?'输入 T（相符）、F（矛盾）或 NG（未提及）':s.i===0?'输入 A 或 B':'输入数字，损失填负数'
+if(s.last){
+const q=qs[s.turn%3]
+el('feed').textContent=(s.last.ok?'答对了。':'你填了 '+s.last.v+'，正确答案为 '+q[1]+'。'+tip)+' '+q[2]
+el('next').textContent=!s.last.ok?'换一道再试':s.n===0?'再验证一次':s.i===lessons.length-1?'查看小结':'进入下一关'
+}}
+el('open').onclick=()=>{el('panel').hidden=false;el('open').hidden=true;draw()}
+el('form').onsubmit=e=>{
+e.preventDefault()
+if(s.last||s.i>=5)return
+const v=el('val').value.normalize('NFKC').trim().toUpperCase()
+if(!(english?/^(T|F|NG)$/:s.i===0?/^[AB]$/:/^-?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/).test(v)){
+el('feed').hidden=false;el('feed').textContent=el('label').textContent;return}
+const ok=(english||s.i===0?v:Number(v.replace(/,/g,'')))===lessons[s.i].at(-1)[s.turn%3][1]
+if(!ok)s.errors.push([s.i,s.turn%3,v])
+s.last={ok,v};draw()}
+el('next').onclick=()=>{
+if(s.i===lessons.length){s=fresh();el('report').open=false}
+else if(s.last){
+s.turn++
+if(s.last.ok&&++s.n===2){s.i++;s.n=0;s.turn=0}
+s.last=null}
+draw();el('panel').scrollIntoView({block:'start'})}
+sync()
+}
+course('a',accounting,'会计精读 01 · 固定资产','liswan.asset.1',false)
+course('b',reading,'雅思阅读 01 · 判断题','liswan.reading.1',true)
+})()
+</script>
+</html>
